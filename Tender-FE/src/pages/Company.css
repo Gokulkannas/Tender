@@ -1,0 +1,109 @@
+.company-container {
+  padding: 20px;
+  background: #fff;
+  border-radius: 10px;
+}
+
+/* Header */
+.company-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.company-header h2 {
+  margin: 0;
+}
+
+/* Buttons */
+.company-back-btn,
+.company-edit-btn,
+.company-save-btn,
+.company-cancel-btn {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.company-back-btn {
+  background:transparent;
+  color: #000000;
+}
+
+.company-edit-btn {
+  background: #000000;
+  color: #ffffff;
+}
+
+.company-save-btn {
+  background: #000000;
+  color: white;
+}
+
+.company-cancel-btn {
+  background: #dbdbdb;
+  color: #000000;
+}
+
+.company-edit-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* CONTENT AREA */
+.company-content {
+  background: #f7f7f7;
+  border-radius: 20px;
+  padding: 25px 30px;
+}
+
+/* ROW */
+.company-row {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid #333;
+}
+
+.company-row:last-child {
+  border-bottom: none;
+}
+
+/* LABEL */
+.company-label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* VALUE */
+.company-value span {
+  font-size: 14px;
+}
+
+.company-value input,
+.company-value textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+/* TEXTAREA HEIGHT */
+.company-value textarea {
+  min-height: 70px;
+}
+
+
+  
+
+
+/* Responsive */
+@media (max-width: 768px) {
+  .company-content {
+    grid-template-columns: 1fr;
+  }
+}

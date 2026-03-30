@@ -1,0 +1,275 @@
+/* ------------------------------
+   MAIN PAGE LAYOUT
+------------------------------ */
+.repo-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f4f5f7;
+}
+
+/* RIGHT CONTENT */
+.repo-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-left: 55px;       /* collapsed sidebar */
+  padding-top: 70px;       /* topbar space */
+  margin-right: 25px;
+  transition: margin-left 0.25s ease;
+}
+
+/* Sidebar expanded */
+.sidebar.expanded ~ .repo-right {
+  margin-left: 240px;
+}
+
+/* ------------------------------
+   CONTENT CONTAINER
+------------------------------ */
+.repo-container {
+  background: #ffffff;
+  margin: 16px;
+  padding: 18px;
+  border-radius: 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 70px - 32px); /* full screen minus topbar */
+  overflow: hidden; /* container does NOT scroll */
+}
+
+/* ------------------------------
+   HEADER
+------------------------------ */
+.repo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  flex-shrink: 0;
+}
+
+.repo-header h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Controls */
+.repo-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.search-input {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  width: 220px;
+}
+
+/* Upload button */
+.upload-btn {
+  background: black;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+/* ------------------------------
+   TABLE WRAPPER (ONLY SCROLL)
+------------------------------ */
+.repo-table-wrapper {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: auto;
+  border: 1px solid #dfdfdf;
+  border-radius: 12px;
+}
+
+/* Scrollbar */
+.repo-table-wrapper::-webkit-scrollbar {
+  width: 8px;
+}
+
+.repo-table-wrapper::-webkit-scrollbar-thumb {
+  background-color: rgba(0,0,0,0.2);
+  border-radius: 4px;
+}
+
+.repo-table-wrapper::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ------------------------------
+   TABLE
+------------------------------ */
+.repo-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.repo-table thead {
+  background: #e9e9e9;
+}
+
+.repo-table th {
+  padding: 10px 8px;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: left;
+  color: #1f1f1f;
+}
+
+.repo-table thead tr th:first-child {
+  border-top-left-radius: 12px;
+}
+
+.repo-table thead tr th:last-child {
+  border-top-right-radius: 12px;
+}
+
+.repo-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #ececec;
+  font-size: 14px;
+}
+
+.repo-table tbody tr:hover {
+  background: #f5f5f5;
+}
+
+/* ------------------------------
+   DOCUMENT COLUMN
+------------------------------ */
+.doc-cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.doc-link {
+  color: #002e5c;
+  text-decoration: none;
+}
+
+.doc-link:hover {
+  text-decoration: underline;
+}
+
+/* ------------------------------
+   ACTION COLUMN
+------------------------------ */
+.action-col {
+  display: table-cell;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.delete-icon {
+  cursor: pointer;
+  font-size: 16px;
+  color: #c62828;
+}
+
+.delete-icon:hover {
+  opacity: 0.8;
+}
+
+/* ------------------------------
+   POPUP OVERLAY
+------------------------------ */
+.repo-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+/* ------------------------------
+   POPUP
+------------------------------ */
+.repo-popup {
+  background: white;
+  padding: 20px;
+  width: 400px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.repo-popup h3 {
+  margin: 0 0 15px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.repo-popup input[type="text"],
+.repo-popup input[type="file"] {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+/* Popup buttons */
+.repo-popup-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.cancel-btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  background: #ccc;
+  cursor: pointer;
+}
+
+.submit-btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  background: black;
+  color: white;
+  cursor: pointer;
+}
+
+/* ------------------------------
+   RESPONSIVE
+------------------------------ */
+@media (max-width: 1024px) {
+  .repo-container {
+    padding: 14px;
+    margin: 12px;
+  }
+
+  .repo-table th {
+    font-size: 14px;
+  }
+
+  .repo-table td {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 768px) {
+  .repo-right {
+    margin-left: 0;
+    margin-right: 10px;
+  }
+}

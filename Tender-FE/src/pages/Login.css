@@ -1,0 +1,274 @@
+/* ================= PAGE ================= */
+.login-page {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  font-family: "Inter", sans-serif;
+}
+
+/* ================= BACKGROUND SLIDER ================= */
+.bg-slider {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  filter: blur(8px);
+  transform: scale(1.15);
+  animation: slideShow 16s infinite ease-in-out;
+}
+
+.bg-slider::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 2;
+}
+
+.slide1 { background-image: url("https://png.pngtree.com/thumb_back/fh260/background/20241007/pngtree-judge-auction-and-real-estate-concept-law-hammer-house-model-taxes-image_16315390.jpg"); animation-delay: 0s; }
+.slide2 { background-image: url("https://salasarauction.com/assets/images/CMS/services/f_auc.webp"); animation-delay: 4s; }
+.slide3 { background-image: url("https://contemporarylynx.co.uk/wp-content/uploads/2019/09/auction-hammer.jpg"); animation-delay: 8s; }
+.slide4 { background-image: url("https://png.pngtree.com/thumb_back/fh260/background/20250512/pngtree-real-estate-legal-auction-scene-with-judge-gavel-property-law-dispute-image_17288734.jpg"); animation-delay: 12s; }
+
+@keyframes slideShow {
+  0% { opacity: 0; }
+  10% { opacity: 1; }
+  30% { opacity: 1; }
+  40% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* ================= CENTER LOGIN ================= */
+.login-center {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 3;
+  height: 100vh;
+}
+
+/* Container for left/right sections */
+.login-card-container {
+  display: flex;
+  width: 800px;
+  max-width: 95%;
+  height: 500px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(255,255,255,0.95);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.2);
+  position: relative;
+  transition: all 0.8s ease; /* smooth container animation */
+}
+
+/* Left and Right sections - 50% width */
+.left-image, .right-form {
+  width: 50%;
+  transition: all 0.8s ease; /* smooth slide swap */
+}
+
+/* Left image */
+.left-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Swap Button - center */
+.swap-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  cursor: pointer;
+  background: rgba(255,255,255,0.9);
+  padding: 0.7rem 1rem;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+}
+
+.swap-btn:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* Swap - reverse positions */
+.swap .left-image {
+  transform: translateX(100%); /* slide to right */
+}
+.swap .right-form {
+  transform: translateX(-100%); /* slide to left */
+}
+
+/* Right Form acts as card itself */
+.right-form {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+padding: 2rem;  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(18px);
+  border-radius: 0; /* no inner card border-radius needed */
+  box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+  transition: all 0.5s ease;
+}
+
+.login-heading{
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 1.2rem;
+  color: #111827;
+  display: flex;
+  justify-content: center;
+}
+
+.right-form input,
+.right-form button {
+  width: 100%; /* full width */
+  box-sizing: border-box; /* include padding in width */
+}
+
+
+/* Adjust forgot password link to align left-right */
+.forgot-link {
+  width: 100%;
+  text-align: right;
+  cursor: pointer;
+}
+.forgot-link:hover {
+  text-decoration: underline;
+  color: #111827;
+}
+
+/* OTP inputs still centered but smaller */
+.otp-box input {
+  width: 55px;
+  height: 55px;
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+/* Inputs */
+input {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 0.9rem;
+  border-radius: 12px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+}
+
+input:focus {
+  outline: none;
+  border-color: #1f2937;
+}
+
+/* Password group */
+.password-group {
+  position: relative;
+}
+.password-group input {
+  padding-right: 44px;
+}
+.eye-icon {
+  position: absolute;
+  right: 14px;
+  top: 38%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #4b5563;
+}
+.eye-icon:hover {
+  color: #111827;
+}
+
+/* Buttons */
+.login-btn,
+.send-otp-btn,
+.verify-otp-btn,
+.reset-password-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 14px;
+  background: #1c2029;
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.login-btn:hover,
+.send-otp-btn:hover,
+.verify-otp-btn:hover,
+.reset-password-btn:hover {
+  opacity: 0.8;
+  transform: translateY(-1px);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* OTP box */
+.otp-box {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 1rem 0;
+}
+.otp-box input {
+  width: 55px;
+  height: 55px;
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+/* Forgot password back button */
+.logback-btn {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 10px;
+  border-radius: 14px;
+  background: transparent;
+  border: 1px solid #1c2029;
+  color: #1c2029;
+  font-weight: 600;
+  cursor: pointer;
+}
+.logback-btn:hover {
+  background: #1c2029;
+  color: #fff;
+}
+
+/* Error messages */
+.error {
+  color: #dc2626;
+  font-size: 13px;
+  margin-bottom: 0.6rem;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .login-card-container {
+    flex-direction: column;
+    height: auto;
+  }
+  .left-image, .right-form {
+    width: 100%;
+    transform: none !important;
+  }
+  .swap-btn { top: auto; bottom: 10px; left: 50%; transform: translateX(-50%); }
+}

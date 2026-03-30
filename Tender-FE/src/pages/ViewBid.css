@@ -1,0 +1,201 @@
+.viewbid-container {
+  font-family: "Poppins", sans-serif;
+  padding: 30px;
+  background: #f8f9fb;
+}
+
+.viewback-btn {
+  background: none;
+  border: none;
+  font-size: 16px;
+  color: #000;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+/* .print-btn {
+  background: #000;
+  color: #f8f9fb;
+} */
+
+.view-header {
+  display: flex;
+  flex-direction: row;
+  vertical-align: middle;
+  justify-content: space-between;
+  padding: 10px 10px;
+}
+
+.tender-id {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 25px;
+}
+
+.edit-by {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.vb-section {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.vb-section h3 {
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+.vb-desc {
+  margin-bottom: 15px;
+  line-height: 1.6;
+  font-size: 14px;
+  background-color: transparent;
+}
+
+.vb-table {
+  width: 100%;
+  border-radius: 10px;
+  border-collapse: collapse;
+}
+
+.vb-table th {
+  background: #cecece;
+  padding: 10px;
+  text-align: left;
+  font-weight: 500;
+}
+
+.vb-table td {
+  padding: 10px;
+  font-size: 14px;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+}
+
+.view-template-btn {
+  background: black;
+  color: #fff;
+  padding: 8px 18px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+/* POPUP */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.popup {
+  background: #fff;
+  padding: 25px;
+  width: 50%;
+  height: auto;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.popup ul {
+  text-align: left;
+  margin: 15px 0;
+}
+
+.status-badge {
+  padding: 6px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  height: fit-content;
+  display: inline-block;
+  min-width: 100px;
+  text-align: center;
+}
+
+.status-green {
+  background-color: #d1ffdb;
+  /* green */
+  color: rgb(2, 56, 9);
+}
+
+.status-red {
+  background-color: #ffd5d9;
+  /* red */
+  color: rgb(77, 1, 1);
+}
+
+.close-btn {
+  margin-top: -40px;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 6px;
+  background: #333;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* ----- PRINT STYLING ----- */
+@media print {
+  /* Hide buttons */
+  .back-btn,
+  .print-btn,
+  .view-template-btn,
+
+  .close-btn {
+    display: none !important;
+  }
+
+  /* Make container full width */
+  .viewbid-container {
+    width: 100%;
+    padding: 0;
+    margin: 0;
+  }
+
+  /* Prevent page break inside tables */
+  table,
+  tr,
+  td,
+  th {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Prevent each section from splitting */
+  .vb-section {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    margin-bottom: 20px;
+  }
+
+  /* Header stays together */
+  .view-header {
+    page-break-inside: avoid !important;
+  }
+
+  /* Reduce font slightly so it fits better */
+  body {
+    font-size: 12px !important;
+  }
+
+  /* Fit content to page neatly */
+  html,
+  body {
+    height: auto;
+    margin: 0 !important;
+  }
+}

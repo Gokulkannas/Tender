@@ -1,0 +1,379 @@
+/* ------------------------------
+   MAIN PAGE LAYOUT
+------------------------------ */
+.allbid-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f4f5f7;
+}
+
+/* RIGHT CONTENT */
+.allbid-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-left: 55px;        /* collapsed sidebar */
+  padding-top: 70px;        /* space for topbar */
+  /* margin-right: 25px; */
+  transition: margin-left 0.25s ease;
+}
+
+/* When sidebar is expanded */
+.sidebar.expanded ~ .allbid-right {
+  margin-left: 240px;
+}
+/* ------------------------------
+   CONTENT WRAPPER (REDUCED)
+------------------------------ */
+.allbid-container {
+  background: #ffffff;
+  margin: 16px;
+  padding: 18px;
+  border-radius: 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 70px - 32px); /* full screen minus topbar & container margins */
+  overflow: hidden;   /* container itself does NOT scroll */
+}
+
+
+/* ------------------------------
+   PAGE HEADER
+------------------------------ */
+.allbid-header {
+  display: flex;
+  /* flex-direction: row; */
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.allbid-header h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.allbid-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Create Button */
+.create-btn {
+  width: 50%;
+  height: 40px;
+  /* border: none; */
+  background: black;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+/* ------------------------------
+   TABLE WRAPPER (REDUCED)
+------------------------------ */
+.table-wrapper {
+  flex: 1;             /* fill remaining space under header */
+  overflow-y: auto;    /* vertical scroll if table content exceeds */
+  overflow-x: auto;    /* horizontal scroll if needed */
+  border: 1px solid rgb(223, 223, 223);
+border-radius: 12px;
+}
+
+/* Optional: smooth scrollbar */
+.table-wrapper::-webkit-scrollbar {
+  width: 8px;
+}
+
+.table-wrapper::-webkit-scrollbar-thumb {
+  background-color: rgba(0,0,0,0.2);
+  border-radius: 4px;
+}
+
+.table-wrapper::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Header stays fixed inside container */
+.allbid-header {
+  flex-shrink: 0; /* prevent shrinking */
+  margin-bottom: 14px;
+}
+/* TABLE */
+
+.custom-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.custom-table th {
+  background: #f0f0f0;
+  padding: 10px;
+  font-size: 14px;
+}
+
+.custom-table td {
+  padding: 10px;
+  text-align: center;
+  font-size: 13px;
+  border-bottom: 1px solid #eee;
+}
+
+/* TABLE HEADER */
+th {
+  background: #e9e9e9 !important;
+  color: #1f1f1f;
+  padding: 10px 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.custom-table thead tr th:first-child {
+  border-top-left-radius: 12px;
+}
+
+.custom-table thead tr th:last-child {
+  border-top-right-radius: 12px;
+}
+
+/* TABLE BODY */
+.custom-table tbody tr td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #ececec;
+  background: #ffffff;
+  font-size: 14px;
+  justify-content: center;
+  align-content: center;
+}
+.custom-table td {
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* ------------------------------
+   DOABILITY CELL (FIXED FIT)
+------------------------------ */
+.doability-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: auto;
+  min-width: 80px;
+}
+
+.doability-select {
+  padding: 4px 6px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  align-content: center;
+  width: 100px;
+}
+
+.doability-badge {
+  padding: 6px 12px; /* ← Increase */
+  border-radius: 6px;
+  font-size: 14px; /* ← Increase */
+  font-weight: bold;
+  display: inline-flex; /* ← helps center text */
+  align-items: center;
+  justify-content: center;
+}
+
+.doability-badge.green {
+  background: #cee7cf;
+  color: #175017;
+}
+
+.doability-badge.red {
+  background: #f5b5b5;
+  color: #630000;
+}
+
+/* ------------------------------
+   REMARKS COLUMN
+------------------------------ */
+.remarks-col {
+  max-width: 150px; /* adjust size */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer; /* indicates hoverable */
+}
+
+.remarks-text {
+  display: inline-block;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Status */
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+/* Active = green */
+.status-active {
+  background: #e9ffee;
+  color: #084d21;
+}
+
+/* Archive = gray */
+.status-archive {
+  background: #ffe8e8;
+  color: #5f0202;
+}
+
+/* ------------------------------
+   ACTION COLUMN
+------------------------------ */
+.action-col {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.action-icon {
+  cursor: pointer;
+  font-size: 18px;
+  color: #444;
+}
+
+/* ------------------------------
+   TABLET RESPONSIVE
+------------------------------ */
+@media (max-width: 1024px) {
+  .allbid-container {
+    padding: 14px;
+    margin: 12px;
+    width: 90%;
+  }
+
+  .create-btn {
+    width: 100px;
+    height: 36px;
+    font-size: 13px;
+  }
+
+  th {
+    font-size: 14px;
+    padding: 8px 6px;
+  }
+
+  .custom-table tbody tr td {
+    padding: 8px 6px;
+    font-size: 12px;
+  }
+
+  .remarks-col {
+    max-width: 150px;
+  }
+}
+.doability-cell {
+  display: table-cell !important; /* restore normal table behaviour */
+  vertical-align: middle !important;
+  min-width: 120px;
+}
+
+.action-col {
+  display: table-cell !important;
+  vertical-align: middle !important;
+  text-align: center;
+}
+
+.action-col .action-icon {
+  margin: 0 6px;
+}
+
+/* DATE RANGE POPUP */
+.date-range-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.date-range-container label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.date-input {
+  padding: 10px 12px;
+  border: 1px solid #dcdcdc;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s ease-in-out;
+}
+
+.date-input:focus {
+  border-color: #0066ff;
+  box-shadow: 0 0 4px rgba(0, 102, 255, 0.2);
+}
+
+.print-btn {
+  width: fit-content;
+  height: fit-content;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  padding: 10px 16px;
+  font-size: 1rem;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: none;
+  color: #1b1b1b;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.print-btn:hover {
+  opacity: 0.8;
+}
+
+.calendar-btn:hover {
+  opacity: 0.8;
+}
+
+.calendar-btn {
+  width: fit-content;
+  height: fit-content;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  padding: 10px 16px;
+  font-size: 1rem;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: none;
+  color: #1f1f1f;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .allbid-right {
+    margin-left: 55px;     /* keep sidebar collapsed width */
+    margin-right: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .allbid-right {
+    margin-left: 0;        /* sidebar can overlay top for mobile */
+    margin-right: 10px;
+    padding-top: 70px;
+  }
+}

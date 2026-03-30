@@ -1,0 +1,61 @@
+.searchbar-container {
+  width: 100%;             
+  background: #ffffff;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  gap: 10px;
+  height: 42px;
+  box-shadow: 0 2px 4px #cfcfcf;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Icon */
+.searchbar-icon {
+  font-size: 16px;
+  color: #444;
+}
+
+/* Input */
+.searchbar-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 15px;
+  color: #333;
+  font-family: inherit;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .searchbar-container {
+    height: 38px;
+    padding: 0 12px;
+  }
+
+  .searchbar-input {
+    font-size: 14px;
+  }
+
+  .searchbar-icon {
+    font-size: 14px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .searchbar-container {
+    height: 36px;
+    padding: 0 10px;
+  }
+
+  .searchbar-input {
+    font-size: 13px;
+  }
+
+  .searchbar-icon {
+    font-size: 13px;
+  }
+}

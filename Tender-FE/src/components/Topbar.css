@@ -1,0 +1,184 @@
+.topbar-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  padding: 0 20px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background: #ffffff;
+  border-bottom: 1px solid #e5e5e5;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  z-index: 1000;
+}
+
+/* TITLE */
+.topbar-title {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* USER SECTION */
+.topbar-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.topbar-user-icon {
+  font-size: 24px;
+}
+
+.topbar-username {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* TABLET RESPONSIVE */
+@media (max-width: 1024px) {
+  .topbar-title {
+    font-size: 18px;
+  }
+
+  .topbar-username {
+    font-size: 15px;
+  }
+}
+
+/* ===============================
+   LOGOUT ICON + TOOLTIP
+================================ */
+
+.user-icon-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.logout-tooltip {
+  position: absolute;
+  top: 36px;
+  right: -10px;
+  background: #000;
+  color: #fff;
+  padding: 4px 10px;
+  font-size: 12px;
+  border-radius: 6px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.user-icon-wrapper:hover .logout-tooltip {
+  opacity: 1;
+}
+
+.topbar-user-icon {
+  cursor: pointer;
+  color: #333;
+}
+
+/* ===============================
+   LOGOUT CONFIRM POPUP
+================================ */
+
+.logout-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5000;
+}
+
+.logout-popup {
+  background: #ffffff;
+  width: 360px;
+  padding: 22px;
+  border-radius: 14px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  animation: logoutFade 0.2s ease;
+}
+
+.logout-popup h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.logout-popup p {
+  margin: 12px 0 20px;
+  font-size: 14px;
+  color: #444;
+}
+
+.logout-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn-cancel {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background: #f5f5f5;
+  cursor: pointer;
+}
+
+.btn-cancel:hover {
+  background: #e6e6e6;
+}
+
+.btn-logout {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  background: #000;
+  color: #fff;
+  cursor: pointer;
+}
+
+.btn-logout:hover {
+  opacity: 0.85;
+}
+
+/* Align logo and title in same line */
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Stylish round logo */
+.topbar-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  padding: 4px;
+  /* background: #f2f2f2; */
+  /* box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15); */
+}
+
+
+/* ===============================
+   POPUP ANIMATION
+================================ */
+
+@keyframes logoutFade {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

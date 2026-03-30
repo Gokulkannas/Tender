@@ -1,0 +1,109 @@
+.bid-history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.search-input {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.filter-btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+}
+
+.clickable-row {
+  cursor: pointer;
+}
+
+.clickable-row:hover {
+  background: #f7f7f7;
+}
+
+/* .status-badge {
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.status-badge.submitted {
+  background: #e6f4ea;
+  color: #1a7f37;
+} */
+
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.popup-box.large {
+  background: #fff;
+  width: 700px;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.his-close-btn {
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  display: block;
+  max-height: 360px;
+  /* ~8 rows */
+  overflow-y: auto;
+
+}
+
+.history-table th,
+.history-table td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+
+}
+
+.history-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.history-table th:first-child {
+  border-top-left-radius: 8px;
+
+}
+
+.history-table th:last-child {
+  border-top-right-radius: 8px;
+
+}
